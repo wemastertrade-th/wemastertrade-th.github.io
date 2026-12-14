@@ -81,12 +81,16 @@ create table if not exists public.submissions (
 );
 create index if not exists submissions_status_idx on public.submissions(status, created_at);
 create index if not exists submissions_mt5_idx on public.submissions(mt5_id);
+create index if not exists submissions_member_idx on public.submissions(member_id);
 
 -- LP is always floor(paid_amount) – the customer cannot choose it.
 create or replace function public.set_submission_lp() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = public as $$
 begin
   new.lp := floor(new.paid_amount);
+  if new.source = 'customer' then          -- customers cannot pre-fill review fields or back-date
+    new.created_at := now(); new.reviewed_at := null; new.reviewed_by := null; new.checklist := null; new.reason := null;
+  end if;
   return new;
 end $$;
 drop trigger if exists submissions_set_lp on public.submissions;
@@ -223,8 +227,8 @@ returns void language plpgsql security definer set search_path = public as $$
 begin
   if not public.is_admin() then raise exception 'not allowed'; end if;
   update public.settings set cycle_start = p_start, cycle_end = p_end, updated_at = now(), updated_by = auth.uid() where id = 1;
-  update public.members set lp = 0, tier = 'bronze', updated_at = now();
-  delete from public.bonus_claims;   -- bonus can be earned again in the new cycle
+  update public.members set lp = 0, tier = 'bronze', updated_at = now() where true;
+  delete from public.bonus_claims where true;   -- bonus can be earned again in the new cycle
   insert into public.audit_log(actor, action, detail) values (auth.uid(), 'annual_reset', jsonb_build_object('start', p_start, 'end', p_end));
 end $$;
 
@@ -268,7 +272,7 @@ create policy "admin read audit" on public.audit_log for select using (public.is
 
 -- Limit spam: max 10 pending requests per member.
 create or replace function public.limit_pending() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = public as $$
 begin
   if (select count(*) from public.submissions where member_id = new.member_id and status = 'pending') >= 10 then
     raise exception 'too many pending requests';
@@ -278,6 +282,24 @@ end $$;
 drop trigger if exists submissions_limit_pending on public.submissions;
 create trigger submissions_limit_pending before insert on public.submissions
   for each row when (new.source = 'customer') execute function public.limit_pending();
+
+-- Internal helpers are not callable through the public API.
+revoke execute on function public.recalc_member(uuid) from public, anon, authenticated;
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+revoke execute on function public.set_submission_lp() from public, anon, authenticated;
+revoke execute on function public.limit_pending() from public, anon, authenticated;
+-- Admin RPCs: signed-in users only (each also checks is_admin()).
+revoke execute on function public.approve_submission(bigint, jsonb) from public, anon;
+revoke execute on function public.reject_submission(bigint, text) from public, anon;
+revoke execute on function public.refund_submission(bigint, text) from public, anon;
+revoke execute on function public.admin_credit(text, text, text, numeric, text) from public, anon;
+revoke execute on function public.record_bonus(uuid, text, text, text) from public, anon;
+revoke execute on function public.set_member_status(uuid, text) from public, anon;
+revoke execute on function public.annual_reset(date, date) from public, anon;
+grant execute on function public.approve_submission(bigint, jsonb), public.reject_submission(bigint, text), public.refund_submission(bigint, text),
+  public.admin_credit(text, text, text, numeric, text), public.record_bonus(uuid, text, text, text), public.set_member_status(uuid, text),
+  public.annual_reset(date, date) to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
 
 -- =====================================================================
 -- After running: make yourself an admin (log in once on the site first):

@@ -25,7 +25,7 @@
     const must = ({ data, error }) => { if (error) throw new Error(error.message); return data; };
     return {
       mode: 'live',
-      async sendOtp(email) { must(await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true } })); },
+      async sendOtp(email) { must(await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: new URL('index.html', location.href.replace(/[^/]*$/, '')).href } })); },
       async verifyOtp(email, token) { must(await sb.auth.verifyOtp({ email, token, type: 'email' })); },
       async session() { const { data } = await sb.auth.getSession(); return data.session; },
       async signOut() { await sb.auth.signOut(); },
