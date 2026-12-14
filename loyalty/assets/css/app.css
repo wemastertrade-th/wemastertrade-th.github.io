@@ -1,0 +1,55 @@
+/* WMT Loyalty Club – shared styles for member dashboard + CMS */
+:root{
+  --navy:#040A1C; --ink:#0F0F0F; --paper:#F3F1EC; --card:#FFFFFF; --line:#ECE8DF; --line2:#DDD8CD;
+  --muted:#6E6A61; --text2:#4A4740; --gold:#FACC15; --gold-grad:linear-gradient(180deg,#FFE27A,#E9B421);
+  --ok-bg:#E7F6EC; --ok:#1E7A45; --pend-bg:#FFF4CC; --pend:#8A6400; --bad-bg:#FDECEC; --bad:#B42318;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Anuphan,'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.55}
+a{color:inherit}
+.num{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-.02em}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .15s,opacity .15s}
+.btn:active{transform:scale(.98)} .btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn-gold{background:var(--gold-grad);color:#1A1300;box-shadow:0 10px 30px rgba(233,180,33,.3)}
+.btn-ink{background:var(--ink);color:#fff} .btn-ink.gold-text{color:var(--gold)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-line{background:#fff;color:var(--ink);border:1px solid var(--line2)}
+.btn-danger{background:#fff;color:var(--bad);border:1px solid #E5B4B0}
+.btn-sm{min-height:36px;padding:0 14px;font-size:13px;border-radius:10px}
+.field{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:600}
+.field small{font-weight:400;color:var(--muted)}
+.input{width:100%;background:#fff;border:1px solid var(--line2);border-radius:14px;padding:14px 16px;font:inherit;font-size:16px;color:var(--ink)}
+.input:focus,select:focus,textarea:focus{outline:2px solid #E9B421;outline-offset:1px}
+.chip{display:inline-block;font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.chip.pending{background:var(--pend-bg);color:var(--pend)} .chip.approved{background:var(--ok-bg);color:var(--ok)}
+.chip.rejected{background:var(--bad-bg);color:var(--bad)} .chip.refunded{background:#ECE8DF;color:var(--text2)}
+.chip.bronze{background:#F6E6DA;color:#8C4C22} .chip.silver{background:#ECEEF1;color:#4F5763}
+.chip.gold{background:#FFF1BF;color:#7A5A00} .chip.diamond{background:#E2EEF8;color:#1E5A8C} .chip.gray{background:#ECE8DF;color:var(--text2)}
+.card{background:var(--card);border-radius:24px;padding:26px 28px}
+.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.t th{text-align:left;font-weight:600;color:var(--muted);padding:12px;border-bottom:1px solid #E4DFD3;background:#FAF8F3;white-space:nowrap}
+.t td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.t .r{text-align:right}
+.t tr.sel td{background:#FFFBEA}
+.t tr.click{cursor:pointer} .t tr.click:hover td{background:#FAF8F3}
+.scroll-x{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:14px;font-weight:600;opacity:0;transition:.25s;z-index:100;max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)} .toast.err{background:var(--bad)}
+.overlay{position:fixed;inset:0;background:rgba(4,10,28,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:24px;z-index:50;overflow-y:auto}
+.overlay.open{display:flex}
+.demo-bar{background:var(--gold);color:#1A1300;text-align:center;font-size:13px;font-weight:600;padding:6px 12px}
+.demo-bar button{background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;color:inherit}
+.herobg{background:var(--navy) url(../img/city.webp) center 70%/cover no-repeat}
+.metal{position:relative;overflow:hidden}
+.metal::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 64%);transform:translateX(-130%);animation:sheen 5s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,50%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.float{animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(0)}}
+.spinner{width:22px;height:22px;border:3px solid rgba(0,0,0,.15);border-top-color:currentColor;border-radius:50%;animation:spin .8s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hidden{display:none!important}
+@media (prefers-reduced-motion: reduce){.metal::after,.float{animation:none}}
+@media (max-width:760px){.wrap{padding:0 18px}.card{padding:20px}}
