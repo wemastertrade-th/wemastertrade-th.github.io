@@ -70,7 +70,16 @@
   const { $, toast } = UI, api = WMT.api;
   UI.demoBar();
   const goNext = async () => location.replace((await api.isAdmin().catch(() => false)) ? '../admin/index.html' : 'index.html');
-  if (await api.session()) return goNext();
+  const sess = await api.session();
+  if (sess) {
+    const admin = await api.isAdmin().catch(() => false);
+    const box = document.createElement('div');
+    box.style.cssText = 'background:#fff;border-radius:18px;padding:18px 20px;margin-bottom:24px;border:2px solid var(--gold)';
+    box.innerHTML = `<div style="font-size:14px;color:var(--muted)">คุณเข้าสู่ระบบอยู่ในชื่อ</div><div style="font-weight:700;font-size:17px;word-break:break-all">${UI.esc(sess.user.email)}</div><div style="font-size:13px;color:var(--muted);margin-top:2px">${admin ? 'บัญชีแอดมิน → CMS Admin' : 'บัญชีสมาชิก → หน้าสมาชิก'}</div><div style="display:flex;gap:10px;margin-top:14px"><button type="button" class="btn btn-ink" style="flex:1" id="cont">ไปต่อ</button><button type="button" class="btn btn-line" style="flex:1" id="other">ใช้บัญชีอื่น</button></div>`;
+    $('.panel').prepend(box);
+    $('#cont').onclick = goNext;
+    $('#other').onclick = async () => { await api.signOut(); box.remove(); $('#email').focus(); };
+  }
   // OTP boxes
   const box = $('#otp');
   for (let i = 0; i < 6; i++) { const inp = document.createElement('input'); inp.inputMode = 'numeric'; inp.maxLength = 1; inp.autocomplete = 'one-time-code'; inp.setAttribute('aria-label', 'หลักที่ ' + (i + 1)); box.appendChild(inp); }
