@@ -9,9 +9,9 @@ window.WMT_CONFIG = {
   SUPABASE_URL: '',
   SUPABASE_ANON_KEY: '',
   // Where the "Buy package" buttons go
-  BUY_URL: 'https://wemastertrade.com',
+  BUY_URL: 'https://my.wemastertrade.com/login',
   // LINE Official Account for support
-  LINE_URL: 'https://line.me/',
+  LINE_URL: 'https://line.me/R/ti/p/@wemastertrade?from=page&searchId=wemastertrade',
   // Shown on the submit screen
   SLA_TEXT: 'ภายใน 24 ชั่วโมง'
 };
