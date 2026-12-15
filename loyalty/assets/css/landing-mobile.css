@@ -2,14 +2,52 @@
 .stage-wrap{flex:0 0 640px;max-width:100%}
 @media (max-width: 1100px){
   .stage-wrap{flex:1 1 100%;display:flex;justify-content:center;overflow:hidden}
+  .tier-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media (max-width: 700px){
-  h1{font-size:52px!important}
-  h2{font-size:38px!important}
-  .stage-wrap{height:430px}
-  .stage{transform:scale(.6);transform-origin:top center;flex:none!important}
-  [style*="repeat(4, minmax(0, 1fr))"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  [style*="repeat(3, minmax(0, 1fr))"]{grid-template-columns:1fr!important}
-  header nav{display:none!important}
+  /* header: logo · TH|EN · login on one row */
+  .lp-head{padding:14px 18px!important;gap:10px!important;flex-wrap:nowrap!important}
+  .lp-head svg{width:88px!important;height:auto!important}
+  .lp-head [data-lang-switch] button{font-size:13px!important;padding:6px 5px!important}
+  .lp-login{padding:9px 14px!important;font-size:13px!important;white-space:nowrap}
+
+  /* hero */
+  .lp-hero{padding:6px 20px 32px!important;gap:8px!important}
+  .lp-badge{font-size:13px!important;padding:5px 12px 5px 5px!important;max-width:100%}
+  h1{font-size:46px!important;margin:18px 0 16px!important}
+  .lp-hero p{font-size:17px!important;margin-bottom:24px!important}
+  .lp-hero a[href]{font-size:16px!important;padding:14px 22px!important}
+  .lp-stats{display:grid!important;grid-template-columns:repeat(3,auto);justify-content:start;gap:22px!important;margin-top:30px!important}
+  .lp-stats > div > div:first-child{font-size:24px!important;white-space:nowrap}
+  .lp-stats > div > div:last-child{font-size:13px!important}
+  .stage-wrap{height:410px}
+  .stage{transform:scale(.58);transform-origin:top center;flex:none!important}
+
+  /* sections */
   section, header{padding-left:20px!important;padding-right:20px!important}
+  h2{font-size:34px!important}
+  .lp-wrap{padding:56px 20px!important}
+  .lp-wrap > p{font-size:16px!important;margin-bottom:28px!important}
+  .lp-sec{padding:56px 20px!important;gap:32px!important}
+  .lp-sec h2{margin-bottom:16px!important}
+  .lp-demo{padding:24px!important;border-radius:26px!important}
+  .lp-demo [data-count]{font-size:inherit}
+  .lp-cta{padding:52px 20px!important;gap:22px!important}
+  .lp-cta a{font-size:16px!important;padding:16px 28px!important}
+
+  /* tier cards: one per row, picture left, text right */
+  .tier-grid{grid-template-columns:1fr!important;gap:12px!important}
+  .tier-grid > .lift{display:grid!important;grid-template-columns:44% 1fr;align-items:center;padding:12px 12px 12px 8px!important;border-radius:22px!important;position:relative}
+  .tier-grid > .lift > img{width:100%!important}
+  .tier-grid span{white-space:nowrap}
+  .tier-grid > .lift > div{padding:4px 4px 4px 6px!important}
+  .tier-grid > .lift > div > div:nth-child(2){font-size:40px!important}
+  .tier-grid > .lift > div > div:nth-child(3){font-size:15px!important}
+  .tier-grid > .lift > div > div:nth-child(4){font-size:13px!important}
+}
+@media (max-width: 370px){
+  h1{font-size:40px!important}
+  .lp-stats{gap:16px!important}
+  .stage{transform:scale(.52)}
+  .stage-wrap{height:370px}
 }
