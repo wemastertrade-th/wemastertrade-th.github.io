@@ -25,7 +25,7 @@
 .tiles .card{box-shadow:0 20px 50px rgba(15,15,15,.08)}
 .dark{background:var(--ink)!important;color:#fff}
 .code{display:flex;align-items:center;gap:8px;margin-top:14px;border:1px dashed #5A5030;border-radius:14px;padding:6px 6px 6px 16px}
-.pkgtype{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 4px}.pkgtype input{position:absolute;opacity:0;pointer-events:none}.pkgtype span{display:block;text-align:center;padding:12px 8px;border:1.5px solid var(--line2);border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;background:#fff;color:var(--ink)}.pkgtype input:checked+span{background:var(--ink);color:var(--gold);border-color:var(--ink)}.pkgtype input:focus-visible+span{outline:3px solid var(--gold)}
+.req{color:#E5484D;margin-left:3px;font-weight:700}.pkgtype{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 4px}.pkgtype input{position:absolute;opacity:0;pointer-events:none}.pkgtype span{display:block;text-align:center;padding:12px 8px;border:1.5px solid var(--line2);border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;background:#fff;color:var(--ink)}.pkgtype input:checked+span{background:var(--ink);color:var(--gold);border-color:var(--ink)}.pkgtype input:focus-visible+span{outline:3px solid var(--gold)}
 .rule{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:14px 0;border-top:1px solid #ECE8DF}.rule:first-of-type{border-top:0}.rk{font-weight:700;font-size:16px}.rv{font-size:15px;line-height:1.65;color:#3A372F}.rv ul{margin:0;padding-left:20px}.rv li{margin:0 0 6px}@media (max-width:700px){.rule{grid-template-columns:1fr;gap:4px}}
 .journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .tier{background:#fff;border-radius:24px;padding:14px 14px 20px}
@@ -130,8 +130,8 @@
   <div class="modal">
     <div class="head"><img src="../assets/img/card-gold.webp" alt="" style="width:72px"><div style="flex:1"><div style="font-size:21px;font-weight:700">ส่งคะแนนสะสม</div><div style="font-size:14px;color:#A9A497">กรอกข้อมูลคำสั่งซื้อเพื่อให้แอดมินตรวจสอบ</div></div><button class="x" data-close aria-label="ปิด">×</button></div>
     <form id="submitForm" style="padding:26px 28px 30px;display:flex;flex-direction:column;gap:16px">
-      <label class="field">MT5 ID <small>จำเป็น · ตัวเลข 4–12 หลัก</small><input class="input mono" id="fMt5" inputmode="numeric" pattern="[0-9]{4,12}" required placeholder="เช่น 8849201"></label>
-      <div class="field">แพ็กเกจ <small>จำเป็น</small>
+      <label class="field"><span>MT5 ID<span class="req" aria-hidden="true">*</span></span> <small>ตัวเลข 4–12 หลัก</small><input class="input mono" id="fMt5" inputmode="numeric" pattern="[0-9]{4,12}" required placeholder="เช่น 8849201"></label>
+      <div class="field"><span>แพ็กเกจ<span class="req" aria-hidden="true">*</span></span>
         <div class="pkgtype" role="radiogroup" aria-label="ประเภทแพ็กเกจ">
           <label><input type="radio" name="pkgType" value="Challenge" checked><span>Challenge</span></label>
           <label><input type="radio" name="pkgType" value="Instant"><span>Instant</span></label>
@@ -140,7 +140,7 @@
         <select class="input" id="fSize" aria-label="ขนาดบัญชี"></select>
         <div id="fCustomWrap" class="hidden" style="position:relative"><span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);font-weight:600;color:var(--text2)">$</span><input class="input num" style="padding-left:30px" id="fCustom" inputmode="numeric" placeholder="ยอดทุนที่คุณซื้อ" aria-label="ยอดทุนที่คุณซื้อ"></div>
       </div>
-      <label class="field">ยอดชำระจริงหลังหักส่วนลด (USD) <small>จำเป็น</small><input class="input num" style="font-weight:600" id="fAmt" inputmode="decimal" required placeholder="186.27"></label>
+      <label class="field"><span>ยอดชำระจริงหลังหักส่วนลด (USD)<span class="req" aria-hidden="true">*</span></span><input class="input num" style="font-weight:600" id="fAmt" inputmode="decimal" required placeholder="186.27"></label>
       <div style="display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;border-radius:18px;padding:16px 20px"><span style="color:#A9A497;font-size:15px">คะแนนที่จะได้รับเมื่ออนุมัติ</span><span class="num" style="font-size:30px;color:var(--gold)">+<span id="fLp">0</span> LP</span></div>
       <div style="font-size:14px;color:var(--text2);background:var(--pend-bg);border-radius:14px;padding:12px 16px">หลังส่ง สถานะจะเป็น <strong>รออนุมัติ</strong> จนกว่าแอดมินจะตรวจสอบ (<span id="sla"></span>) · ยอดที่คืนเงิน ยกเลิก แพ็กเกจฟรี และบัญชีโบนัสไม่นับคะแนน</div>
       <div class="err" id="fErr" role="alert" style="color:var(--bad);font-weight:600;font-size:14px"></div>
