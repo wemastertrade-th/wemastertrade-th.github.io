@@ -1,6 +1,6 @@
 /* WMT Loyalty Club – shared styles for member dashboard + CMS */
 :root{
-  --navy:#040A1C; --ink:#0F0F0F; --paper:#F3F1EC; --card:#FFFFFF; --line:#ECE8DF; --line2:#DDD8CD;
+  --navy:#0E0902; --ink:#0F0F0F; --paper:#F3F1EC; --card:#FFFFFF; --line:#ECE8DF; --line2:#DDD8CD;
   --muted:#6E6A61; --text2:#4A4740; --gold:#FACC15; --gold-grad:linear-gradient(180deg,#FFE27A,#E9B421);
   --ok-bg:#E7F6EC; --ok:#1E7A45; --pend-bg:#FFF4CC; --pend:#8A6400; --bad-bg:#FDECEC; --bad:#B42318;
 }
@@ -38,11 +38,11 @@ a{color:inherit}
 .scroll-x{overflow-x:auto}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:14px;font-weight:600;opacity:0;transition:.25s;z-index:100;max-width:90vw}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)} .toast.err{background:var(--bad)}
-.overlay{position:fixed;inset:0;background:rgba(4,10,28,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:24px;z-index:50;overflow-y:auto}
+.overlay{position:fixed;inset:0;background:rgba(14,10,2,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:24px;z-index:50;overflow-y:auto}
 .overlay.open{display:flex}
 .demo-bar{background:var(--gold);color:#1A1300;text-align:center;font-size:13px;font-weight:600;padding:6px 12px}
 .demo-bar button{background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;color:inherit}
-.herobg{background:var(--navy) url(../img/city.webp) center 70%/cover no-repeat}
+.herobg{background:var(--navy) url(../img/city-gold.webp) center 70%/cover no-repeat}
 .metal{position:relative;overflow:hidden}
 .metal::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 64%);transform:translateX(-130%);animation:sheen 5s ease-in-out infinite;pointer-events:none}
 @keyframes sheen{0%,50%{transform:translateX(-130%)}100%{transform:translateX(130%)}}

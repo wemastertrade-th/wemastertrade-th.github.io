@@ -9,11 +9,11 @@
 <link rel="stylesheet" href="../assets/css/app.css">
 <style>
 .hero{position:relative;color:#fff}
-.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,10,28,.92),rgba(4,10,28,.6) 50%,rgba(4,10,28,.25))}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,10,2,.92),rgba(14,10,2,.6) 50%,rgba(14,10,2,.25))}
 .hero > *{position:relative}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid rgba(120,160,255,.18)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid rgba(245,200,80,.18)}
 .top nav{flex:1;display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
-.top nav a{text-decoration:none;padding:9px 16px;border-radius:999px;color:#C8D2EA;font-size:15px}
+.top nav a{text-decoration:none;padding:9px 16px;border-radius:999px;color:#F1E6C4;font-size:15px}
 .top nav a.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
 .avatar{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#1A1300;font-weight:700;display:flex;align-items:center;justify-content:center;text-transform:uppercase}
 .heroIn{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:44px 0 120px}
@@ -38,7 +38,7 @@
 .modal{position:relative;width:100%;max-width:560px;background:var(--paper);border-radius:32px;box-shadow:0 40px 100px rgba(0,0,0,.55);overflow:hidden}
 .modal .head{display:flex;align-items:center;gap:14px;padding:22px 28px;background:var(--ink);color:#fff}
 .x{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;border:0;font-size:22px;cursor:pointer}
-.lv{max-width:620px;border-radius:36px;background:linear-gradient(180deg,#0E1A3E,#060B1E);border:1px solid rgba(159,221,242,.35);box-shadow:0 0 120px rgba(90,160,255,.25);color:#fff;text-align:center;padding:0 36px 36px;position:relative;overflow:hidden;width:100%}
+.lv{max-width:620px;border-radius:36px;background:linear-gradient(180deg,#2A1E06,#0E0A02);border:1px solid rgba(245,200,80,.4);box-shadow:0 0 120px rgba(245,192,42,.25);color:#fff;text-align:center;padding:0 36px 36px;position:relative;overflow:hidden;width:100%}
 .lv .pop{animation:pop 1s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes pop{from{transform:scale(.6) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(-6deg);opacity:1}}
 .empty{color:var(--muted);text-align:center;padding:28px 0}
@@ -53,16 +53,16 @@
     <header class="top">
       <a href="../index.html"><img src="../assets/img/logo-primary-yellow.svg" alt="WeMasterTrade" style="height:48px;display:block"></a>
       <nav><a class="on" href="#">ภาพรวม</a><a href="#" data-open-submit>ส่งคะแนน</a><a href="#history">ประวัติ</a><a href="#rewards">รางวัล</a></nav>
-      <div style="display:flex;align-items:center;gap:10px"><span class="avatar" id="avatar"></span><span id="emailTop" style="font-size:14px;color:#C8D2EA"></span><button class="btn btn-ghost btn-sm" id="logout">ออกจากระบบ</button></div>
+      <div style="display:flex;align-items:center;gap:10px"><span class="avatar" id="avatar"></span><span id="emailTop" style="font-size:14px;color:#F1E6C4"></span><button class="btn btn-ghost btn-sm" id="logout">ออกจากระบบ</button></div>
     </header>
     <div class="heroIn">
       <div class="cardImg float"><img id="heroCard" src="../assets/img/card-bronze.webp" alt=""></div>
       <div style="flex:1 1 480px;min-width:0">
-        <div style="display:flex;align-items:center;gap:10px;color:#C8D2EA">สวัสดี, <span id="hello"></span> <span id="tierBadge" style="background:var(--gold-grad);color:#1A1300;font-weight:700;font-size:13px;padding:2px 12px;border-radius:999px"></span></div>
-        <div style="display:flex;align-items:baseline;gap:12px;margin:10px 0 4px"><span class="num bigLp" id="lp" style="font-size:88px;line-height:1">0</span><span class="num" style="font-size:24px;color:#C8D2EA">LP</span></div>
-        <div style="color:#8C9AC0" id="cycleText"></div>
+        <div style="display:flex;align-items:center;gap:10px;color:#F1E6C4">สวัสดี, <span id="hello"></span> <span id="tierBadge" style="background:var(--gold-grad);color:#1A1300;font-weight:700;font-size:13px;padding:2px 12px;border-radius:999px"></span></div>
+        <div style="display:flex;align-items:baseline;gap:12px;margin:10px 0 4px"><span class="num bigLp" id="lp" style="font-size:88px;line-height:1">0</span><span class="num" style="font-size:24px;color:#F1E6C4">LP</span></div>
+        <div style="color:#C2AE78" id="cycleText"></div>
         <div style="margin-top:26px;max-width:620px">
-          <div style="display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:10px"><span id="fromT" style="color:var(--gold);font-weight:700"></span><span id="toGo" style="font-weight:600"></span><span id="toT" style="color:#9FDDF2;font-weight:700"></span></div>
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:10px"><span id="fromT" style="color:var(--gold);font-weight:700"></span><span id="toGo" style="font-weight:600"></span><span id="toT" style="color:#FFE27A;font-weight:700"></span></div>
           <div class="bar"><i id="barFill"></i></div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px">
@@ -150,17 +150,17 @@
 <div class="overlay" id="levelOv" role="dialog" aria-modal="true" aria-label="อัปเกรดระดับ">
   <div class="lv">
     <div style="height:280px;display:flex;align-items:center;justify-content:center;position:relative">
-      <div aria-hidden="true" style="position:absolute;left:50%;top:50%;width:320px;height:220px;margin:-110px 0 0 -160px;border-radius:50%;background:radial-gradient(circle,rgba(159,221,242,.45),rgba(159,221,242,0) 70%)"></div>
+      <div aria-hidden="true" style="position:absolute;left:50%;top:50%;width:320px;height:220px;margin:-110px 0 0 -160px;border-radius:50%;background:radial-gradient(circle,rgba(245,200,80,.45),rgba(245,200,80,0) 70%)"></div>
       <img class="pop" id="lvCard" src="" alt="" style="position:relative;width:360px;max-width:90%;filter:drop-shadow(0 30px 50px rgba(0,0,0,.7))">
     </div>
-    <div class="num" style="letter-spacing:.3em;font-size:14px;color:#9FDDF2">TIER UNLOCKED</div>
+    <div class="num" style="letter-spacing:.3em;font-size:14px;color:#FFE27A">TIER UNLOCKED</div>
     <h2 style="font-size:40px;line-height:1.25;margin:8px 0">ยินดีด้วย! คุณคือสมาชิก <span id="lvName" style="color:var(--gold)"></span></h2>
-    <p style="color:#B9C4DE;margin:0 0 24px">สิทธิพิเศษใหม่ของคุณพร้อมแล้ว</p>
+    <p style="color:#E8DCB6;margin:0 0 24px">สิทธิพิเศษใหม่ของคุณพร้อมแล้ว</p>
     <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left">
-      <div style="background:rgba(255,255,255,.06);border:1px solid #24407F;border-radius:20px;padding:16px 18px"><div style="font-size:14px;color:#8C9AC0">โค้ดส่วนลดใหม่</div><div class="num" style="font-size:28px" id="lvPct"></div><div class="mono" style="font-size:14px;color:#9FDDF2" id="lvCode"></div></div>
-      <div style="background:rgba(255,255,255,.06);border:1px solid #24407F;border-radius:20px;padding:16px 18px"><div style="font-size:14px;color:#8C9AC0">บัญชีโบนัส</div><div class="num" style="font-size:28px" id="lvBonus"></div><div style="font-size:14px;color:#9FDDF2">รับได้ 1 ครั้ง</div></div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid #5C4512;border-radius:20px;padding:16px 18px"><div style="font-size:14px;color:#C2AE78">โค้ดส่วนลดใหม่</div><div class="num" style="font-size:28px" id="lvPct"></div><div class="mono" style="font-size:14px;color:#FFE27A" id="lvCode"></div></div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid #5C4512;border-radius:20px;padding:16px 18px"><div style="font-size:14px;color:#C2AE78">บัญชีโบนัส</div><div class="num" style="font-size:28px" id="lvBonus"></div><div style="font-size:14px;color:#FFE27A">รับได้ 1 ครั้ง</div></div>
     </div>
-    <div style="font-size:13px;color:#8C9AC0;margin-top:12px">โค้ดระดับใหม่แทนโค้ดเดิมอัตโนมัติ</div>
+    <div style="font-size:13px;color:#C2AE78;margin-top:12px">โค้ดระดับใหม่แทนโค้ดเดิมอัตโนมัติ</div>
     <div style="display:flex;gap:12px;margin-top:22px"><button class="btn btn-ghost" style="flex:1" data-close>ภายหลัง</button><a class="btn btn-gold" style="flex:2" id="lvClaim" href="#" target="_blank" rel="noopener">ติดต่อแอดมินเพื่อรับโบนัส</a></div>
   </div>
 </div>
