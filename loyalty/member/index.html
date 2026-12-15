@@ -54,7 +54,7 @@
     <header class="top">
       <a href="../index.html"><img src="../assets/img/logo-primary-yellow.svg" alt="WeMasterTrade" style="height:48px;display:block"></a>
       <nav><a class="on" href="#">ภาพรวม</a><a href="#" data-open-submit>ส่งคะแนน</a><a href="#history">ประวัติ</a><a href="#rewards">รางวัล</a></nav>
-      <div style="display:flex;align-items:center;gap:10px"><span class="avatar" id="avatar"></span><span id="emailTop" style="font-size:14px;color:#F1E6C4"></span><button class="btn btn-ghost btn-sm" id="logout">ออกจากระบบ</button></div>
+      <div style="display:flex;align-items:center;gap:10px"><span data-lang-switch data-color="#F1E6C4"></span><span class="avatar" id="avatar"></span><span id="emailTop" style="font-size:14px;color:#F1E6C4"></span><button class="btn btn-ghost btn-sm" id="logout">ออกจากระบบ</button></div>
     </header>
     <div class="heroIn">
       <div class="cardImg float"><img id="heroCard" src="../assets/img/card-bronze.webp" alt=""></div>
@@ -280,5 +280,6 @@
   try { await render(true); } catch (e) { $('#loading').innerHTML = `<div style="text-align:center"><p>โหลดข้อมูลไม่สำเร็จ</p><p style="color:var(--muted)">${esc(e.message)}</p></div>`; }
 })();
 </script>
+<script src="../assets/js/i18n.js"></script>
 </body>
 </html>
