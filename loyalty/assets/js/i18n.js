@@ -18,8 +18,8 @@
     'ยิ่งได้มาก': 'earn more',
     'ยิ่งเทรดมาก ยิ่งได้มาก': 'Trade more, earn more',
     'WeMasterTrade Loyalty Club – ยิ่งเทรดมาก ยิ่งได้มาก': 'WeMasterTrade Loyalty Club – Trade more, earn more',
-    'สะสม 1 แต้มทุก $1 ที่ชำระ อัปเกรดระดับทันที รับส่วนลดสูงสุด 40% และบัญชีโบนัสสูงสุด $100K': 'Earn 1 point for every $1 you pay. Upgrade instantly and get up to 40% off plus bonus accounts up to $100K.',
-    'สะสม 1 แต้มทุก $1 อัปเกรดระดับทันที รับส่วนลดสูงสุด 40% และบัญชีโบนัสสูงสุด $100K': 'Earn 1 point for every $1. Upgrade instantly and get up to 40% off plus bonus accounts up to $100K.',
+    'สะสม 1 แต้มทุก $1 ที่ชำระ อัปเกรดระดับทันที รับส่วนลดสูงสุด 40% และบัญชีโบนัสสูงสุด $100K': 'Earn 1 Loyalty Point for every $1 you pay. Upgrade instantly and get up to 40% off plus bonus accounts up to $100K.',
+    'สะสม 1 แต้มทุก $1 อัปเกรดระดับทันที รับส่วนลดสูงสุด 40% และบัญชีโบนัสสูงสุด $100K': 'Earn 1 Loyalty Point for every $1. Upgrade instantly and get up to 40% off plus bonus accounts up to $100K.',
     'ดูระดับของฉัน': 'View my tier',
     'ดูสิทธิประโยชน์': 'See benefits',
     'ส่วนลดสูงสุด': 'Max discount',
@@ -39,8 +39,8 @@
     'ระดับของคุณ': 'Your tier',
     'ทุกอย่างของคุณ': 'Everything you need',
     'อยู่ในหน้าเดียว': 'in one place',
-    'ติดตามคะแนนแบบเรียลไทม์': 'Track points in real time',
-    'เห็นคะแนนปัจจุบันและอีกกี่แต้มจะถึงระดับถัดไป': 'See your current points and how many more you need for the next tier',
+    'ติดตามคะแนนแบบเรียลไทม์': 'Track your Loyalty Points in real time',
+    'เห็นคะแนนปัจจุบันและอีกกี่แต้มจะถึงระดับถัดไป': 'See your current Loyalty Points and how many more you need for the next tier',
     'คัดลอกโค้ดส่วนลดได้ในคลิกเดียว': 'Copy your discount code in one click',
     'โค้ดระดับใหม่แทนโค้ดเดิมอัตโนมัติ': 'Your new tier code replaces the old one automatically',
     'รับบัญชีโบนัสเมื่ออัปเกรด': 'Get a bonus account when you upgrade',
@@ -51,8 +51,8 @@
     'บัญชี $100K เป็นของคุณ': 'and the $100K account is yours',
     'ดูแพ็กเกจทั้งหมด': 'View all packages',
     'โค้ดส่วนลด 38%': '38% discount code',
-    'คะแนนสะสม': 'Loyalty points',
-    'ส่งแต้ม': 'Submit',
+    'คะแนนสะสม': 'Loyalty Points',
+    'ส่งแต้ม': 'Submit LP',
     'โค้ดส่วนลด': 'Discount code',
     'รางวัล': 'Rewards',
     'กิจกรรมล่าสุด': 'Recent activity',
@@ -73,11 +73,11 @@
     'เข้าสู่ระบบสมาชิก – WeMasterTrade Loyalty Club': 'Member login – WeMasterTrade Loyalty Club',
     'WeMasterTrade – หน้าแรก': 'WeMasterTrade – Home',
     'ส่วนลดสูงสุด 40% · บัญชีโบนัสสูงสุด $100K': 'Up to 40% off · Bonus accounts up to $100K',
-    'กรอกอีเมลของคุณ เราจะส่งรหัสยืนยัน 6 หลักไปให้ แนะนำให้ใช้อีเมลเดียวกับที่ซื้อแพ็กเกจ เพื่อให้ตรวจสอบคะแนนได้เร็วขึ้น': 'Enter your email and we will send you a 6-digit code. Use the same email you buy packages with so we can verify your points faster.',
+    'กรอกอีเมลของคุณ เราจะส่งรหัสยืนยัน 6 หลักไปให้ แนะนำให้ใช้อีเมลเดียวกับที่ซื้อแพ็กเกจ เพื่อให้ตรวจสอบคะแนนได้เร็วขึ้น': 'Enter your email and we will send you a 6-digit code. Use the same email you buy packages with so we can verify your Loyalty Points faster.',
     'อีเมล': 'Email',
     'ส่งรหัส OTP': 'Send OTP code',
     'เข้าใช้ครั้งแรก? ระบบจะสร้างบัญชีสมาชิกให้อัตโนมัติ': 'First time here? Your member account is created automatically.',
-    'ข้อมูลคะแนนและรางวัลจะแสดงหลังยืนยันตัวตนเท่านั้น': 'Points and rewards are shown only after you verify your identity.',
+    'ข้อมูลคะแนนและรางวัลจะแสดงหลังยืนยันตัวตนเท่านั้น': 'Loyalty Points and rewards are shown only after you verify your identity.',
     '← เปลี่ยนอีเมล': '← Change email',
     'กรอกรหัสยืนยัน': 'Enter verification code',
     'ส่งรหัส 6 หลักไปที่': 'We sent a 6-digit code to',
@@ -99,12 +99,12 @@
     // ---------- dashboard ----------
     'หน้าสมาชิก – WeMasterTrade Loyalty Club': 'Member page – WeMasterTrade Loyalty Club',
     'ภาพรวม': 'Overview',
-    'ส่งคะแนน': 'Submit points',
+    'ส่งคะแนน': 'Submit Points',
     'ประวัติ': 'History',
     'ออกจากระบบ': 'Log out',
     'สวัสดี,': 'Hi,',
-    '+ ส่งคะแนนสะสม': '+ Submit points',
-    '+ ส่งคะแนน': '+ Submit points',
+    '+ ส่งคะแนนสะสม': '+ Submit Loyalty Points',
+    '+ ส่งคะแนน': '+ Submit Loyalty Points',
     'ซื้อแพ็กเกจ': 'Buy package',
     'คุณอยู่ระดับสูงสุดแล้ว': 'You are at the highest tier',
     'ใช้ได้กับทุกแพ็กเกจ · ใช้ร่วมกับโค้ดอื่นไม่ได้': 'Valid on all packages · Cannot be combined with other codes',
@@ -119,18 +119,18 @@
     'วันที่เหลือ': 'days left',
     'เส้นทางระดับสมาชิก': 'Membership journey',
     '✓ ผ่านแล้ว': '✓ Reached',
-    'ประวัติการส่งคะแนน': 'Submission history',
+    'ประวัติการส่งคะแนน': 'Loyalty Points history',
     'วันที่': 'Date',
     'แพ็กเกจ': 'Package',
     'ยอดชำระ': 'Amount paid',
     'สถานะ': 'Status',
-    'ยังไม่มีรายการ · กด “ส่งคะแนน” หลังซื้อแพ็กเกจ': 'No submissions yet · Tap “Submit points” after buying a package',
+    'ยังไม่มีรายการ · กด “ส่งคะแนน” หลังซื้อแพ็กเกจ': 'No submissions yet · Tap “Submit Points” after buying a package',
     'แอดมินเพิ่ม': 'Added by admin',
     'อนุมัติแล้ว': 'Approved',
     'ปฏิเสธ': 'Rejected',
     'คืนเงินแล้ว': 'Refunded',
-    'กติกาการสะสมคะแนน': 'Points rules',
-    'การสะสมคะแนน': 'Earning points',
+    'กติกาการสะสมคะแนน': 'Loyalty Points rules',
+    'การสะสมคะแนน': 'Earning Loyalty Points',
     'ทุก': 'Every',
     'ที่ชำระจริงหลังหักส่วนลด =': 'actually paid after discount =',
     'นับเฉพาะรายการที่ชำระเงินสำเร็จแล้วเท่านั้น': 'Only successfully paid orders count.',
@@ -144,12 +144,12 @@
     'รางวัลของฉัน': 'My rewards',
     'รอรับ': 'To claim',
     'ต้องการความช่วยเหลือ?': 'Need help?',
-    'ติดต่อแอดมินเพื่อรับบัญชีโบนัสหรือสอบถามคะแนน': 'Contact admin to claim a bonus account or ask about your points',
+    'ติดต่อแอดมินเพื่อรับบัญชีโบนัสหรือสอบถามคะแนน': 'Contact admin to claim a bonus account or ask about your Loyalty Points',
     'แชทผ่าน LINE': 'Chat on LINE',
     'ติดต่อแอดมินเพื่อรับโบนัส': 'Contact admin to claim bonus',
     'ภายหลัง': 'Later',
     // submit modal
-    'ส่งคะแนนสะสม': 'Submit points',
+    'ส่งคะแนนสะสม': 'Submit Loyalty Points',
     'กรอกข้อมูลคำสั่งซื้อเพื่อให้แอดมินตรวจสอบ': 'Enter your order details for admin to verify',
     'ปิด': 'Close',
     'ตัวเลข 4–12 หลัก': '4–12 digits',
@@ -158,13 +158,13 @@
     'ขนาดบัญชี': 'Account size',
     'ยอดทุนที่คุณซื้อ': 'Account balance you bought',
     'ยอดชำระจริงหลังหักส่วนลด (USD)': 'Amount paid after discount (USD)',
-    'คะแนนที่จะได้รับเมื่ออนุมัติ': 'Points you will get when approved',
+    'คะแนนที่จะได้รับเมื่ออนุมัติ': 'Loyalty Points you will get when approved',
     'หลังส่ง สถานะจะเป็น': 'After submitting, the status will be',
     'จนกว่าแอดมินจะตรวจสอบ (': 'until admin reviews it (',
-    ') · ยอดที่คืนเงิน ยกเลิก แพ็กเกจฟรี และบัญชีโบนัสไม่นับคะแนน': ') · Refunds, cancellations, free packages and bonus accounts do not earn points',
+    ') · ยอดที่คืนเงิน ยกเลิก แพ็กเกจฟรี และบัญชีโบนัสไม่นับคะแนน': ') · Refunds, cancellations, free packages and bonus accounts do not earn Loyalty Points',
     'ส่งคำขอสะสมคะแนน': 'Submit request',
     'ส่งคำขอเรียบร้อย': 'Request submitted',
-    'แอดมินจะตรวจสอบและเพิ่มคะแนนให้': 'Admin will verify and add your points',
+    'แอดมินจะตรวจสอบและเพิ่มคะแนนให้': 'Admin will verify and add your Loyalty Points',
     'กลับหน้าสมาชิก': 'Back to member page',
     'MT5 ID ต้องเป็นตัวเลข 4–12 หลัก': 'MT5 ID must be 4–12 digits',
     'กรุณากรอกยอดชำระ': 'Please enter the amount paid',
@@ -189,7 +189,7 @@
   // Text that contains numbers, dates or names.
   const P = [
     [/^ยอดสะสมรอบนี้ (.+?) LP · รอบ (.+?) – (.+)$/, 'This cycle: $1 LP · Cycle $2 – $3'],
-    [/^(.+?) – (.+?) · ยอดสะสมรีเซ็ตเมื่อเริ่มรอบใหม่$/, '$1 – $2 · Points reset when a new cycle starts'],
+    [/^(.+?) – (.+?) · ยอดสะสมรีเซ็ตเมื่อเริ่มรอบใหม่$/, '$1 – $2 · Loyalty Points reset when a new cycle starts'],
     [/^อีก (.+?) LP สู่ระดับ (.+)$/, '$1 LP more to $2'],
     [/^อีก (.+?) LP สู่ (.+)$/, '$1 LP more to $2'],
     [/^อีก (.+?) LP$/, '$1 LP to go'],
@@ -233,6 +233,7 @@
       return;
     }
     if (n.nodeType !== 1 || n.tagName === 'SCRIPT' || n.tagName === 'STYLE') return;
+    if (n.tagName === 'IMG') swapImg(n);
     for (const a of ATTRS) {
       if (!n.hasAttribute(a)) continue;
       const saved = origAttr.get(n) || {};
@@ -240,6 +241,14 @@
       else if (a in saved) { n.setAttribute(a, saved[a]); delete saved[a]; }
     }
     for (const c of n.childNodes) doNode(c);
+  }
+
+  // Card pictures have the tier text engraved; English mode uses the *-en.webp set.
+  const IMG_RE = /((?:card|tier)-(?:bronze|silver|gold|diamond))(-en)?\.webp/;
+  function swapImg(img) {
+    const src = img.getAttribute('src'); if (!src || !IMG_RE.test(src)) return;
+    const want = src.replace(IMG_RE, lang === 'en' ? '$1-en.webp' : '$1.webp');
+    if (want !== src) img.setAttribute('src', want);
   }
 
   function applyAll() {
@@ -283,15 +292,16 @@
     buildSwitches();
     applyAll();
     new MutationObserver(ms => {
-      if (busy || lang !== 'en') return;
+      if (busy) return;
+      if (lang !== 'en') { for (const m of ms) if (m.type === 'attributes' && m.attributeName === 'src') swapImg(m.target); return; }
       busy = true;
       for (const m of ms) {
         if (m.type === 'characterData') doNode(m.target);
-        else if (m.type === 'attributes') doNode(m.target);
+        else if (m.type === 'attributes') { if (m.attributeName === 'src') swapImg(m.target); else doNode(m.target); }
         else m.addedNodes.forEach(doNode);
       }
       busy = false;
-    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS.concat('src') });
   }
 
   window.WMT_I18N = { get lang() { return lang; }, setLang, t: s => (lang === 'en' ? (tr(s) ?? s) : s) };
