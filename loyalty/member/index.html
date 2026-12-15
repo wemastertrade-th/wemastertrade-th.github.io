@@ -25,6 +25,7 @@
 .tiles .card{box-shadow:0 20px 50px rgba(15,15,15,.08)}
 .dark{background:var(--ink)!important;color:#fff}
 .code{display:flex;align-items:center;gap:8px;margin-top:14px;border:1px dashed #5A5030;border-radius:14px;padding:6px 6px 6px 16px}
+.pkgtype{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 4px}.pkgtype input{position:absolute;opacity:0;pointer-events:none}.pkgtype span{display:block;text-align:center;padding:12px 8px;border:1.5px solid var(--line2);border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;background:#fff;color:var(--ink)}.pkgtype input:checked+span{background:var(--ink);color:var(--gold);border-color:var(--ink)}.pkgtype input:focus-visible+span{outline:3px solid var(--gold)}
 .rule{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:14px 0;border-top:1px solid #ECE8DF}.rule:first-of-type{border-top:0}.rk{font-weight:700;font-size:16px}.rv{font-size:15px;line-height:1.65;color:#3A372F}.rv ul{margin:0;padding-left:20px}.rv li{margin:0 0 6px}@media (max-width:700px){.rule{grid-template-columns:1fr;gap:4px}}
 .journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .tier{background:#fff;border-radius:24px;padding:14px 14px 20px}
@@ -130,7 +131,15 @@
     <div class="head"><img src="../assets/img/card-gold.webp" alt="" style="width:72px"><div style="flex:1"><div style="font-size:21px;font-weight:700">ส่งคะแนนสะสม</div><div style="font-size:14px;color:#A9A497">กรอกข้อมูลคำสั่งซื้อเพื่อให้แอดมินตรวจสอบ</div></div><button class="x" data-close aria-label="ปิด">×</button></div>
     <form id="submitForm" style="padding:26px 28px 30px;display:flex;flex-direction:column;gap:16px">
       <label class="field">MT5 ID <small>จำเป็น · ตัวเลข 4–12 หลัก</small><input class="input mono" id="fMt5" inputmode="numeric" pattern="[0-9]{4,12}" required placeholder="เช่น 8849201"></label>
-      <label class="field">แพ็กเกจ <small>ไม่บังคับ</small><input class="input" id="fPkg" list="pkgList" placeholder="เช่น $50,000 Instant"><datalist id="pkgList"><option value="$25,000 Challenge"><option value="$50,000 Challenge"><option value="$50,000 Instant"><option value="$100,000 Challenge"><option value="$100,000 Instant"><option value="$200,000 Pro"></datalist></label>
+      <div class="field">แพ็กเกจ <small>จำเป็น</small>
+        <div class="pkgtype" role="radiogroup" aria-label="ประเภทแพ็กเกจ">
+          <label><input type="radio" name="pkgType" value="Challenge" checked><span>Challenge</span></label>
+          <label><input type="radio" name="pkgType" value="Instant"><span>Instant</span></label>
+          <label><input type="radio" name="pkgType" value="Customize"><span>Customize</span></label>
+        </div>
+        <select class="input" id="fSize" aria-label="ขนาดบัญชี"></select>
+        <div id="fCustomWrap" class="hidden" style="position:relative"><span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);font-weight:600;color:var(--text2)">$</span><input class="input num" style="padding-left:30px" id="fCustom" inputmode="numeric" placeholder="กรอกยอด Balance ที่ต้องการ เช่น 75,000" aria-label="ยอด Balance"></div>
+      </div>
       <label class="field">ยอดชำระจริงหลังหักส่วนลด (USD) <small>จำเป็น</small><input class="input num" style="font-weight:600" id="fAmt" inputmode="decimal" required placeholder="186.27"></label>
       <div style="display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;border-radius:18px;padding:16px 20px"><span style="color:#A9A497;font-size:15px">คะแนนที่จะได้รับเมื่ออนุมัติ</span><span class="num" style="font-size:30px;color:var(--gold)">+<span id="fLp">0</span> LP</span></div>
       <div style="font-size:14px;color:var(--text2);background:var(--pend-bg);border-radius:14px;padding:12px 16px">หลังส่ง สถานะจะเป็น <strong>รออนุมัติ</strong> จนกว่าแอดมินจะตรวจสอบ (<span id="sla"></span>) · ยอดที่คืนเงิน ยกเลิก แพ็กเกจฟรี และบัญชีโบนัสไม่นับคะแนน</div>
@@ -235,16 +244,34 @@
   function open(id) { $(id).classList.add('open'); }
   $$('.overlay').forEach(ov => { ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-close]')) ov.classList.remove('open'); }); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.overlay.open').forEach(o => o.classList.remove('open')); });
-  $$('[data-open-submit]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); $('#submitForm').classList.remove('hidden'); $('#submitDone').classList.add('hidden'); $('#submitForm').reset(); $('#fLp').textContent = '0'; $('#fErr').textContent = ''; open('#submitOv'); setTimeout(() => $('#fMt5').focus(), 50); }));
+  $$('[data-open-submit]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); $('#submitForm').classList.remove('hidden'); $('#submitDone').classList.add('hidden'); $('#submitForm').reset(); fillSizes(); $('#fLp').textContent = '0'; $('#fErr').textContent = ''; open('#submitOv'); setTimeout(() => $('#fMt5').focus(), 50); }));
+  const PKGS = { Challenge: [10000, 25000, 50000], Instant: [5000, 10000, 25000, 50000, 100000, 200000] };
+  const money = n => '$' + Number(n).toLocaleString('en-US');
+  function fillSizes() {
+    const t = (document.querySelector('input[name=pkgType]:checked') || {}).value;
+    const custom = t === 'Customize';
+    $('#fSize').classList.toggle('hidden', custom); $('#fCustomWrap').classList.toggle('hidden', !custom);
+    if (!custom) $('#fSize').innerHTML = PKGS[t].map(v => `<option value="${v}">${money(v)} ${t}</option>`).join('');
+  }
+  $$('input[name=pkgType]').forEach(r => r.addEventListener('change', fillSizes));
+  $('#fCustom').addEventListener('input', () => { const d = $('#fCustom').value.replace(/\D/g, ''); $('#fCustom').value = d ? Number(d).toLocaleString('en-US') : ''; });
+  function pkgName() {
+    const t = document.querySelector('input[name=pkgType]:checked').value;
+    if (t === 'Customize') { const v = Number($('#fCustom').value.replace(/\D/g, '')); return v > 0 ? `Customize ${money(v)}` : null; }
+    return `${money($('#fSize').value)} ${t}`;
+  }
+  fillSizes();
   $('#fAmt').addEventListener('input', () => { $('#fAmt').value = $('#fAmt').value.replace(/[^0-9.]/g, ''); $('#fLp').textContent = WMT.fmt(WMT.lpOf($('#fAmt').value)); });
   $('#fMt5').addEventListener('input', () => $('#fMt5').value = $('#fMt5').value.replace(/\D/g, ''));
   $('#submitForm').addEventListener('submit', async e => {
     e.preventDefault(); const b = $('#fBtn'); $('#fErr').textContent = '';
     const mt5 = $('#fMt5').value.trim(), amt = parseFloat($('#fAmt').value);
     if (!/^[0-9]{4,12}$/.test(mt5)) { $('#fErr').textContent = 'MT5 ID ต้องเป็นตัวเลข 4–12 หลัก'; return; }
+    const pkg = pkgName();
+    if (!pkg) { $('#fErr').textContent = 'กรุณากรอกยอด Balance ของแพ็กเกจ Customize'; return; }
     if (!(amt > 0)) { $('#fErr').textContent = 'กรุณากรอกยอดชำระ'; return; }
     b.disabled = true;
-    try { await api.submit({ mt5_id: mt5, package_name: $('#fPkg').value.trim() || null, paid_amount: amt }); $('#submitForm').classList.add('hidden'); $('#submitDone').classList.remove('hidden'); render(); }
+    try { await api.submit({ mt5_id: mt5, package_name: pkg, paid_amount: amt }); $('#submitForm').classList.add('hidden'); $('#submitDone').classList.remove('hidden'); render(); }
     catch (err) { $('#fErr').textContent = /too many/i.test(err.message) ? 'มีคำขอรออนุมัติมากเกินไป กรุณารอแอดมินตรวจสอบ' : 'ส่งไม่สำเร็จ: ' + err.message; }
     b.disabled = false;
   });
