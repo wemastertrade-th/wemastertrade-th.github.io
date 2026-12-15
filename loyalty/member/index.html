@@ -138,7 +138,7 @@
           <label><input type="radio" name="pkgType" value="Customize"><span>Customize</span></label>
         </div>
         <select class="input" id="fSize" aria-label="ขนาดบัญชี"></select>
-        <div id="fCustomWrap" class="hidden" style="position:relative"><span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);font-weight:600;color:var(--text2)">$</span><input class="input num" style="padding-left:30px" id="fCustom" inputmode="numeric" placeholder="กรอกยอด Balance ที่ต้องการ เช่น 75,000" aria-label="ยอด Balance"></div>
+        <div id="fCustomWrap" class="hidden" style="position:relative"><span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);font-weight:600;color:var(--text2)">$</span><input class="input num" style="padding-left:30px" id="fCustom" inputmode="numeric" placeholder="ยอดทุนที่คุณซื้อ" aria-label="ยอดทุนที่คุณซื้อ"></div>
       </div>
       <label class="field">ยอดชำระจริงหลังหักส่วนลด (USD) <small>จำเป็น</small><input class="input num" style="font-weight:600" id="fAmt" inputmode="decimal" required placeholder="186.27"></label>
       <div style="display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;border-radius:18px;padding:16px 20px"><span style="color:#A9A497;font-size:15px">คะแนนที่จะได้รับเมื่ออนุมัติ</span><span class="num" style="font-size:30px;color:var(--gold)">+<span id="fLp">0</span> LP</span></div>
@@ -268,7 +268,7 @@
     const mt5 = $('#fMt5').value.trim(), amt = parseFloat($('#fAmt').value);
     if (!/^[0-9]{4,12}$/.test(mt5)) { $('#fErr').textContent = 'MT5 ID ต้องเป็นตัวเลข 4–12 หลัก'; return; }
     const pkg = pkgName();
-    if (!pkg) { $('#fErr').textContent = 'กรุณากรอกยอด Balance ของแพ็กเกจ Customize'; return; }
+    if (!pkg) { $('#fErr').textContent = 'กรุณากรอกยอดทุนที่คุณซื้อ'; return; }
     if (!(amt > 0)) { $('#fErr').textContent = 'กรุณากรอกยอดชำระ'; return; }
     b.disabled = true;
     try { await api.submit({ mt5_id: mt5, package_name: pkg, paid_amount: amt }); $('#submitForm').classList.add('hidden'); $('#submitDone').classList.remove('hidden'); render(); }
