@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="ศูนย์รวมข้อมูล WeMasterTrade ประเทศไทย: กิจกรรม โปรโมชั่น คู่มือ Golden Week Top Payout Q&A Livestream Quest และช่องทางติดต่อ">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* Loyalty Club nav pill */
+.nav a.loy{background:linear-gradient(180deg,#FFE45C,#FACD12);color:var(--navy);border-radius:99px;padding:9px 16px;box-shadow:0 6px 14px -8px rgba(160,110,0,.8)}
+.nav a.loy:hover{filter:brightness(1.05);background:linear-gradient(180deg,#FFE45C,#FACD12)}
+@media (max-width:560px){.nav a.loy{grid-column:1/-1;border-radius:12px}}
+</style>
 <title>WeMasterTrade Thailand Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1425,7 +1430,7 @@ footer .brandw{display:flex;align-items:center;gap:10px;color:var(--ink);font-we
     if(G.id){var p=P[G.id];return '<a href="#'+p.id+'" data-link="'+p.id+'">'+bi(p.id==='quest'?'Quest':p.th,p.id==='quest'?'Quests':p.en)+'</a>';}
     return '<div class="dd" data-g="'+G.g+'"><button type="button" id="dd-'+G.g+'" aria-expanded="false" data-items="'+G.items.join(',')+'">'+bi(G.th,G.en)+CAR+'</button><div class="dd-panel" hidden>'+G.items.map(function(id){var p=P[id];
       return '<a href="#'+id+'" data-link="'+id+'"><span>'+bi(p.th,p.en)+'<small>'+bi(p.dth,p.den)+'</small></span></a>';}).join('')+'</div></div>';
-  }).join('');
+  }).join('')+'<a class="loy" href="https://wemastertrade-th.github.io/loyalty/" target="_blank" rel="noopener">'+bi('โปรแกรม Loyalty Club','Loyalty Club')+'</a>';
   function closeDD(){document.querySelectorAll('.dd').forEach(function(d){d.classList.remove('open');d.querySelector('button').setAttribute('aria-expanded','false');d.querySelector('.dd-panel').hidden=true})}
   document.querySelectorAll('.dd>button').forEach(function(b){b.addEventListener('click',function(e){
     e.stopPropagation(); var d=b.parentNode, was=d.classList.contains('open'); closeDD();
