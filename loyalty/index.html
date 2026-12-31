@@ -22,7 +22,7 @@ a{color:#0F0F0F}a:hover{color:#5C4B00}
 .pulse{animation:pulse 4s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.75}50%{opacity:1}}
 @media (prefers-reduced-motion: reduce){.orb,.metal::after,.pulse,.tape{animation:none}}
 </style>
-<link rel="stylesheet" href="assets/css/landing-mobile.css">
+<link rel="stylesheet" href="assets/css/landing-mobile.css?v=20261231">
 </head>
 <body>
 <div style="background: #F3F1EC; color: #0F0F0F; font-family: Anuphan, 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.55">
@@ -170,12 +170,12 @@ a{color:#0F0F0F}a:hover{color:#5C4B00}
 </div>
 </section>
 </div>
-<script src="assets/js/config.js"></script>
+<script src="assets/js/config.js?v=20261231"></script>
 <script>
 document.querySelectorAll('[data-buy]').forEach(a => a.href = (window.WMT_CONFIG||{}).BUY_URL || '#');
 document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => { try { navigator.clipboard.writeText(b.dataset.copy); } catch (e) {} b.textContent = 'คัดลอกแล้ว'; }));
 document.querySelectorAll('[data-count]').forEach(el => { const t = +el.dataset.count, s = performance.now(); const f = n => { const k = Math.min(1, (n - s) / 1400); el.textContent = Math.round(t * (1 - Math.pow(1 - k, 3))).toLocaleString('en-US'); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
 </script>
-<script src="assets/js/i18n.js"></script>
+<script src="assets/js/i18n.js?v=20261231"></script>
 </body>
 </html>
