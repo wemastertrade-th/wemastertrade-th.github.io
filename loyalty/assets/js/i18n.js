@@ -161,6 +161,8 @@
     'คะแนนที่จะได้รับเมื่ออนุมัติ': 'Loyalty Points you will get when approved',
     'หลังส่ง สถานะจะเป็น': 'After submitting, the status will be',
     'จนกว่าแอดมินจะตรวจสอบ (': 'until admin reviews it (',
+    'แอดมินจะตรวจสอบคำสั่งซื้อ กรอกยอดชำระ และเพิ่มคะแนนให้ (': '– admin will check your order, enter the amount paid and add your Loyalty Points (',
+    ') · 1 USD ที่ชำระจริง = 1 LP · ยอดที่คืนเงิน ยกเลิก แพ็กเกจฟรี และบัญชีโบนัสไม่นับคะแนน': ') · 1 USD actually paid = 1 LP · Refunds, cancellations, free packages and bonus accounts do not earn Loyalty Points',
     ') · ยอดที่คืนเงิน ยกเลิก แพ็กเกจฟรี และบัญชีโบนัสไม่นับคะแนน': ') · Refunds, cancellations, free packages and bonus accounts do not earn Loyalty Points',
     'ส่งคำขอสะสมคะแนน': 'Submit request',
     'ส่งคำขอเรียบร้อย': 'Request submitted',

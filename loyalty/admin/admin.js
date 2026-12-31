@@ -13,7 +13,7 @@
   $('#adminEmail').textContent = await api.adminEmail();
   $('#logout').onclick = async () => { await api.signOut(); location.replace('../member/login.html'); };
 
-  const CHECKS = ['MT5 ID มีอยู่จริงและเป็นของอีเมลนี้', 'คำสั่งซื้อชำระเงินสำเร็จ ไม่มีคืนเงิน/Chargeback', 'ยอดตรงกับยอดหลังหักส่วนลดในระบบ', 'ไม่ใช่แพ็กเกจฟรีหรือบัญชีโบนัส', 'ยังไม่เคยส่งคะแนนจากคำสั่งซื้อนี้', 'วันที่ชำระอยู่ในรอบการสะสมปัจจุบัน'];
+  const CHECKS = ['MT5 ID มีอยู่จริงและเป็นของอีเมลนี้', 'คำสั่งซื้อชำระเงินสำเร็จ ไม่มีคืนเงิน/Chargeback', 'กรอกยอดชำระตรงกับยอดหลังหักส่วนลดในระบบ', 'ไม่ใช่แพ็กเกจฟรีหรือบัญชีโบนัส', 'ยังไม่เคยส่งคะแนนจากคำสั่งซื้อนี้', 'วันที่ชำระอยู่ในรอบการสะสมปัจจุบัน'];
   const REASONS = ['ยอดไม่ตรงกับระบบ', 'MT5 ID ไม่ใช่ของสมาชิก', 'ส่งซ้ำ', 'คำสั่งซื้อถูกคืนเงิน', 'แพ็กเกจฟรี/บัญชีโบนัส', 'อยู่นอกรอบการสะสม'];
   const main = $('#main');
   const ttl = (th, en, right = '') => `<div class="ttl"><div><div class="en">${en}</div><h1>${th}</h1></div>${right}</div>`;
@@ -39,25 +39,39 @@
     const body = $('#pBody');
     const draw = (q = '') => {
       const f = rows.filter(r => !q || r.members.email.includes(q) || r.mt5_id.includes(q));
-      body.innerHTML = f.length ? f.map(r => `<tr class="click ${r.id === selId ? 'sel' : ''}" data-id="${r.id}"><td>${dt(r.created_at, true)}</td><td><div style="font-weight:600">${esc(r.members.email)}</div>${counts[r.mt5_id] > 1 ? '<span class="chip rejected" style="margin-top:4px">MT5 นี้มีหลายรายการ</span>' : ''}</td><td class="mono">#${esc(r.mt5_id)}</td><td>${esc(r.package_name || '—')}</td><td class="r">$${WMT.fmt(r.paid_amount, 2)}</td><td class="r" style="font-weight:700">+${WMT.fmt(r.lp)}</td><td class="r" style="font-weight:600;color:${hrs(r.created_at) > sla ? 'var(--bad)' : 'var(--text2)'}">${ago(r.created_at)}</td></tr>`).join('') : `<tr><td colspan="7" class="empty">ไม่มีรายการรออนุมัติ 🎉</td></tr>`.replace(' 🎉', '');
+      body.innerHTML = f.length ? f.map(r => `<tr class="click ${r.id === selId ? 'sel' : ''}" data-id="${r.id}"><td>${dt(r.created_at, true)}</td><td><div style="font-weight:600">${esc(r.members.email)}</div>${counts[r.mt5_id] > 1 ? '<span class="chip rejected" style="margin-top:4px">MT5 นี้มีหลายรายการ</span>' : ''}</td><td class="mono">#${esc(r.mt5_id)}</td><td>${esc(r.package_name || '—')}</td><td class="r">${r.paid_amount == null ? '<span class="chip gray">รอแอดมินกรอก</span>' : '$' + WMT.fmt(r.paid_amount, 2) + '<div style="font-size:11px;color:var(--muted)">ลูกค้ากรอก</div>'}</td><td class="r" style="font-weight:700">${r.paid_amount == null ? '—' : '+' + WMT.fmt(r.lp)}</td><td class="r" style="font-weight:600;color:${hrs(r.created_at) > sla ? 'var(--bad)' : 'var(--text2)'}">${ago(r.created_at)}</td></tr>`).join('') : `<tr><td colspan="7" class="empty">ไม่มีรายการรออนุมัติ 🎉</td></tr>`.replace(' 🎉', '');
       $$('tr[data-id]', body).forEach(tr => tr.onclick = () => { selId = +tr.dataset.id; draw($('#q').value.trim().toLowerCase()); detail(); });
     };
     const detail = () => {
       const r = rows.find(x => x.id === selId), el = $('#detail');
       if (!r) { el.innerHTML = '<div class="empty">เลือกรายการทางซ้ายเพื่อตรวจสอบ</div>'; return; }
-      const after = Number(r.members.lp) + Number(r.lp);
       el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:18px;font-weight:700">ตรวจสอบคำขอ #${r.id}</span><span class="chip pending">รออนุมัติ</span></div>
         <div class="kv"><div><div class="k">สมาชิก</div><div style="font-weight:600;word-break:break-all">${esc(r.members.email)}</div></div><div><div class="k">ระดับปัจจุบัน</div>${tierChip(r.members.tier)} <span style="font-size:13px">${WMT.fmt(r.members.lp)} LP</span></div>
         <div><div class="k">MT5 ID</div><div class="mono" style="font-weight:700">#${esc(r.mt5_id)}</div></div><div><div class="k">แพ็กเกจ</div><div style="font-weight:600">${esc(r.package_name || '—')}</div></div>
-        <div><div class="k">ยอดที่ลูกค้ากรอก</div><div style="font-weight:700">$${WMT.fmt(r.paid_amount, 2)}</div></div><div><div class="k">หลังอนุมัติ</div><div style="font-weight:700">+${WMT.fmt(r.lp)} → ${WMT.fmt(after)} LP</div></div></div>
+</div>
+        <div style="background:#FFF8E1;border:1px solid #F1D98A;border-radius:14px;padding:14px;margin-bottom:12px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700">ยอดชำระจริงหลังหักส่วนลด (USD)<span style="font-weight:500;color:var(--muted)">ดูจากคำสั่งซื้อในระบบ แล้วกรอกยอดที่ลูกค้าจ่ายจริง</span>
+            <input class="sel" id="amt" inputmode="decimal" autocomplete="off" placeholder="เช่น 186.27" value="${r.paid_amount == null ? '' : Number(r.paid_amount)}" style="font-size:18px;font-weight:700"></label>
+          ${r.paid_amount == null ? '' : `<div style="font-size:12px;color:#8A6400;margin-top:6px">ลูกค้าเคยกรอกไว้ $${WMT.fmt(r.paid_amount, 2)} (คำขอแบบเดิม) – ตรวจสอบให้ตรงกับคำสั่งซื้อ</div>`}
+          <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:14px"><span style="color:var(--muted)">หลังอนุมัติ</span><span style="font-weight:700" id="amtLp">—</span></div>
+        </div>
         ${counts[r.mt5_id] > 1 ? '<div style="background:var(--bad-bg);color:var(--bad);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;margin-bottom:8px">MT5 นี้มีรายการอื่นที่รอ/อนุมัติแล้ว – ตรวจสอบว่าไม่ใช่คำสั่งซื้อซ้ำ</div>' : ''}
         <div style="font-size:13px;font-weight:700;color:var(--muted)">เช็กลิสต์ก่อนอนุมัติ (<span id="cc">0</span>/${CHECKS.length})</div>
         ${CHECKS.map((c, i) => `<label class="chk"><input type="checkbox" data-i="${i}">${c}</label>`).join('')}
         <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;margin-top:14px">เหตุผลที่ปฏิเสธ<select class="sel" id="reason"><option value="">— เลือกเหตุผล (กรณีปฏิเสธ) —</option>${REASONS.map(x => `<option>${x}</option>`).join('')}</select></label>
-        <div style="display:flex;gap:10px;margin-top:16px"><button class="btn btn-danger" style="flex:1;border-radius:12px" id="rej">ปฏิเสธ</button><button class="btn btn-ink gold-text" style="flex:2;border-radius:12px" id="apr" disabled>เช็กให้ครบก่อนอนุมัติ</button></div>`;
-      const boxes = $$('input[type=checkbox]', el), apr = $('#apr');
-      boxes.forEach(b => b.onchange = () => { const n = boxes.filter(x => x.checked).length; $('#cc').textContent = n; const ok = n === CHECKS.length; apr.disabled = !ok; apr.textContent = ok ? `อนุมัติ +${WMT.fmt(r.lp)} LP` : 'เช็กให้ครบก่อนอนุมัติ'; });
-      apr.onclick = async () => { apr.disabled = true; try { await api.approve(r.id, CHECKS); toast(`อนุมัติแล้ว +${WMT.fmt(r.lp)} LP · ${r.members.email}`); selId = null; pending(); } catch (e) { toast(e.message, 1); apr.disabled = false; } };
+        <div style="display:flex;gap:10px;margin-top:16px"><button class="btn btn-danger" style="flex:1;border-radius:12px" id="rej">ปฏิเสธ</button><button class="btn btn-ink gold-text" style="flex:2;border-radius:12px" id="apr" disabled>กรอกยอดชำระก่อนอนุมัติ</button></div>`;
+      const boxes = $$('input[type=checkbox]', el), apr = $('#apr'), amtIn = $('#amt');
+      const amount = () => { const v = parseFloat(amtIn.value); return v > 0 && v < 1e6 ? Math.round(v * 100) / 100 : 0; };
+      const refresh = () => {
+        const n = boxes.filter(x => x.checked).length, a = amount(), lp = WMT.lpOf(a);
+        $('#cc').textContent = n;
+        $('#amtLp').textContent = a ? `+${WMT.fmt(lp)} LP → ${WMT.fmt(Number(r.members.lp) + lp)} LP` : '—';
+        apr.disabled = !(n === CHECKS.length && a);
+        apr.textContent = !a ? 'กรอกยอดชำระก่อนอนุมัติ' : n < CHECKS.length ? 'เช็กให้ครบก่อนอนุมัติ' : `อนุมัติ +${WMT.fmt(lp)} LP`;
+      };
+      amtIn.oninput = () => { amtIn.value = amtIn.value.replace(/[^0-9.]/g, ''); refresh(); };
+      boxes.forEach(b => b.onchange = refresh); refresh();
+      apr.onclick = async () => { const a = amount(); if (!a) { amtIn.focus(); return; } apr.disabled = true; try { await api.approve(r.id, CHECKS, a); toast(`อนุมัติแล้ว $${WMT.fmt(a, 2)} · +${WMT.fmt(WMT.lpOf(a))} LP · ${r.members.email}`); selId = null; pending(); } catch (e) { toast(/amount/.test(e.message) ? 'กรุณากรอกยอดชำระ' : e.message, 1); apr.disabled = false; } };
       $('#rej').onclick = async () => { const why = $('#reason').value; if (!why) { toast('กรุณาเลือกเหตุผลที่ปฏิเสธ', 1); $('#reason').focus(); return; } try { await api.reject(r.id, why); toast('ปฏิเสธคำขอแล้ว'); selId = null; pending(); } catch (e) { toast(e.message, 1); } };
     };
     draw(); detail();
@@ -95,7 +109,7 @@
       <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">${[['email', 'อีเมลสมาชิก', 'trader@gmail.com', '220px'], ['mt5', 'MT5 ID', '8849201', '130px'], ['pkg', 'แพ็กเกจ', '$50K Challenge', '160px'], ['amt', 'ยอดชำระจริง ($)', '500.00', '130px'], ['why', 'เหตุผล', 'ลูกค้าส่งผ่าน LINE', '200px']].map(([n, l, p, w]) => `<label class="field" style="flex:1 1 ${w};font-size:13px">${l}<input class="minput" name="${n}" placeholder="${p}" required></label>`).join('')}<button class="btn btn-ink gold-text" style="border-radius:12px;min-height:42px">+ เพิ่ม LP</button></div></form>
       <div class="filters">${F.map(([k, l]) => `<button type="button" data-f="${k}" class="${k === hFilter ? 'on' : ''}">${l}</button>`).join('')}</div>
       <div class="panel scroll-x"><table class="t" style="min-width:860px"><thead><tr><th scope="col">วันที่</th><th scope="col">สมาชิก</th><th scope="col">MT5 ID</th><th scope="col">แพ็กเกจ</th><th scope="col" class="r">ยอด</th><th scope="col" class="r">LP</th><th scope="col">สถานะ</th><th scope="col" class="r">จัดการ</th></tr></thead><tbody>
-      ${rows.length ? rows.map(r => `<tr><td>${dt(r.created_at, true)}</td><td><div style="font-weight:600">${esc(r.members.email)}</div>${r.source === 'admin' ? '<div style="font-size:12px;color:var(--muted)">เพิ่มโดยแอดมิน</div>' : ''}</td><td class="mono">#${esc(r.mt5_id)}</td><td>${esc(r.package_name || '—')}</td><td class="r">$${WMT.fmt(r.paid_amount, 2)}</td><td class="r" style="font-weight:700;${['rejected', 'refunded'].includes(r.status) ? 'color:#9A958A;text-decoration:line-through' : ''}">+${WMT.fmt(r.lp)}</td><td><span class="chip ${r.status}">${STATUS[r.status]}</span>${r.reason ? `<div style="font-size:12px;color:var(--muted);margin-top:3px">${esc(r.reason)}</div>` : ''}</td><td class="r">${r.status === 'approved' ? `<button class="btn btn-danger btn-sm" data-refund="${r.id}">คืนคะแนน</button>` : ''}</td></tr>`).join('') : '<tr><td colspan="8" class="empty">ไม่มีรายการ</td></tr>'}
+      ${rows.length ? rows.map(r => `<tr><td>${dt(r.created_at, true)}</td><td><div style="font-weight:600">${esc(r.members.email)}</div>${r.source === 'admin' ? '<div style="font-size:12px;color:var(--muted)">เพิ่มโดยแอดมิน</div>' : ''}</td><td class="mono">#${esc(r.mt5_id)}</td><td>${esc(r.package_name || '—')}</td><td class="r">${r.paid_amount == null ? '—' : '$' + WMT.fmt(r.paid_amount, 2)}</td><td class="r" style="font-weight:700;${['rejected', 'refunded'].includes(r.status) ? 'color:#9A958A;text-decoration:line-through' : ''}">${r.paid_amount == null ? '—' : '+' + WMT.fmt(r.lp)}</td><td><span class="chip ${r.status}">${STATUS[r.status]}</span>${r.reason ? `<div style="font-size:12px;color:var(--muted);margin-top:3px">${esc(r.reason)}</div>` : ''}</td><td class="r">${r.status === 'approved' ? `<button class="btn btn-danger btn-sm" data-refund="${r.id}">คืนคะแนน</button>` : ''}</td></tr>`).join('') : '<tr><td colspan="8" class="empty">ไม่มีรายการ</td></tr>'}
       </tbody></table></div><div style="font-size:13px;color:var(--muted);margin-top:12px">การคืนคะแนนจะหัก LP และคำนวณระดับใหม่ · ทุกการกระทำบันทึกชื่อแอดมินและเวลา</div>`;
     $$('.filters button').forEach(b => b.onclick = () => { hFilter = b.dataset.f; history(); });
     $$('[data-refund]').forEach(b => b.onclick = async () => { const v = await UI.dialog({ title: 'คืนคะแนนรายการนี้?', message: 'LP จะถูกหักออกและคำนวณระดับใหม่', inputs: [{ label: 'เหตุผล', value: 'คำสั่งซื้อถูกคืนเงิน', required: true }], ok: 'คืนคะแนน', danger: true }); if (!v) return; try { await api.refund(+b.dataset.refund, v[0]); toast('คืนคะแนนแล้ว'); history(); } catch (e) { toast(e.message, 1); } });

@@ -41,9 +41,9 @@
         ]);
         return { member, tiers, settings, submissions: subs, bonus };
       },
-      async submit({ mt5_id, package_name, paid_amount }) {
+      async submit({ mt5_id, package_name }) {
         const s = await this.session();
-        must(await sb.from('submissions').insert({ member_id: s.user.id, mt5_id, package_name, paid_amount, lp: 0 }));
+        must(await sb.from('submissions').insert({ member_id: s.user.id, mt5_id, package_name, lp: 0 }));
       },
       async publicConfig() {
         return { tiers: must(await sb.from('tiers').select('*').order('sort')), settings: must(await sb.from('settings').select('*').eq('id', 1).single()) };
@@ -60,7 +60,7 @@
         const rows = must(await sb.from('submissions').select('mt5_id, status').in('status', ['pending', 'approved']));
         return rows.reduce((m, r) => (m[r.mt5_id] = (m[r.mt5_id] || 0) + 1, m), {});
       },
-      async approve(id, checklist) { must(await sb.rpc('approve_submission', { p_id: id, p_checklist: checklist })); },
+      async approve(id, checklist, amount) { must(await sb.rpc('approve_submission', { p_id: id, p_checklist: checklist, p_amount: amount })); },
       async reject(id, reason) { must(await sb.rpc('reject_submission', { p_id: id, p_reason: reason })); },
       async refund(id, reason) { must(await sb.rpc('refund_submission', { p_id: id, p_reason: reason })); },
       async credit(o) { must(await sb.rpc('admin_credit', { p_email: o.email, p_mt5: o.mt5_id, p_package: o.package_name, p_amount: o.paid_amount, p_reason: o.reason })); },
@@ -115,10 +115,10 @@
         S('m1', '8878000', '$25K Challenge', 650, 'approved', 8),
         S('m5', '9001122', '$200K Pro', 12500, 'approved', 30), S('m5', '9001123', '$100K Pro', 3740, 'approved', 20),
         S('m2', '9001300', '$100K Challenge', 3410, 'approved', 25),
-        S('m3', '8878399', '$100K Instant', 1350, 'pending', 0),
+        S('m3', '8878399', '$100K Instant', null, 'pending', 0),
         S('m2', '9001356', '$100K Challenge', 1180, 'pending', 0),
         S('m4', '9001410', '$25K Challenge', 186.27, 'pending', 1),
-        S('m1', '9001122', '$50K Instant', 650, 'pending', 0),
+        S('m1', '9001122', '$50K Instant', null, 'pending', 0),
         S('m4', '9001240', '$25K Challenge', 210, 'rejected', 3, { reason: 'ยอดไม่ตรงกับระบบ' })
       ];
       const db = { tiers, members, submissions, bonus: [{ member_id: 'm1', tier: 'silver', mt5_id: '8841031', claimed_at: daysAgo(55) }, { member_id: 'm1', tier: 'gold', mt5_id: '9001588', claimed_at: daysAgo(10) }, { member_id: 'm5', tier: 'silver', claimed_at: daysAgo(29) }, { member_id: 'm5', tier: 'gold', claimed_at: daysAgo(29) }, { member_id: 'm2', tier: 'silver', claimed_at: daysAgo(24) }],
@@ -160,12 +160,11 @@
           submissions: db.submissions.filter(x => x.member_id === id).sort((a, b) => b.created_at.localeCompare(a.created_at)),
           bonus: db.bonus.filter(x => x.member_id === id) });
       },
-      async submit({ mt5_id, package_name, paid_amount }) {
+      async submit({ mt5_id, package_name }) {
         const db = load(); const id = meId(db); if (!id) throw new Error('กรุณาเข้าสู่ระบบ');
         if (!/^[0-9]{4,12}$/.test(mt5_id)) throw new Error('MT5 ID ต้องเป็นตัวเลข 4–12 หลัก');
-        if (!(Number(paid_amount) > 0)) throw new Error('กรุณากรอกยอดชำระ');
         if (db.submissions.filter(x => x.member_id === id && x.status === 'pending').length >= 10) throw new Error('มีคำขอรออนุมัติมากเกินไป');
-        db.submissions.push({ id: ++db.seq, member_id: id, mt5_id, package_name, paid_amount: Number(paid_amount), lp: lpOf(paid_amount), status: 'pending', source: 'customer', reason: null, created_at: now(), reviewed_at: null });
+        db.submissions.push({ id: ++db.seq, member_id: id, mt5_id, package_name, paid_amount: null, lp: 0, status: 'pending', source: 'customer', reason: null, created_at: now(), reviewed_at: null });
         save(db); return wait();
       },
       async publicConfig() { const db = load(); return { tiers: db.tiers, settings: db.settings }; },
@@ -179,7 +178,7 @@
         return wait(r);
       },
       async mt5Counts() { const db = load(); return db.submissions.filter(x => ['pending', 'approved'].includes(x.status)).reduce((m, r) => (m[r.mt5_id] = (m[r.mt5_id] || 0) + 1, m), {}); },
-      async approve(id, checklist) { const db = load(); guardAdmin(db); const s = db.submissions.find(x => x.id === id && x.status === 'pending'); if (!s) throw new Error('submission not pending'); Object.assign(s, { status: 'approved', checklist, reviewed_at: now() }); recalc(db, s.member_id); save(db); return wait(); },
+      async approve(id, checklist, amount) { const db = load(); guardAdmin(db); const s = db.submissions.find(x => x.id === id && x.status === 'pending'); if (!s) throw new Error('submission not pending'); const amt = Number(amount ?? s.paid_amount); if (!(amt > 0 && amt < 1e6)) throw new Error('amount required'); Object.assign(s, { status: 'approved', paid_amount: amt, lp: lpOf(amt), checklist, reviewed_at: now() }); recalc(db, s.member_id); save(db); return wait(); },
       async reject(id, reason) { const db = load(); guardAdmin(db); const s = db.submissions.find(x => x.id === id && x.status === 'pending'); if (!s) throw new Error('submission not pending'); Object.assign(s, { status: 'rejected', reason, reviewed_at: now() }); save(db); return wait(); },
       async refund(id, reason) { const db = load(); guardAdmin(db); const s = db.submissions.find(x => x.id === id && x.status === 'approved'); if (!s) throw new Error('submission not approved'); Object.assign(s, { status: 'refunded', reason, reviewed_at: now() }); recalc(db, s.member_id); save(db); return wait(); },
       async credit(o) {
