@@ -1,0 +1,29 @@
+# Keeps the WMT Loyalty Club Supabase project (free plan) from being paused for
+# inactivity: once a day it reads one row through the public REST API with the
+# publishable key (the same key the website already uses). Fails loudly if the
+# database stops answering, so GitHub emails the repo admins.
+name: Loyalty Club keep-alive
+on:
+  schedule:
+    - cron: '17 1 * * *'   # every day 08:17 Bangkok time
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read one row from Supabase
+        env:
+          URL: https://lmcrvavktmivjxuxbtgw.supabase.co/rest/v1/tiers?select=code&limit=1
+          KEY: sb_publishable_wRMeYr8_eHjNGjsK0Qjh_w_L5TrtJRN
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o body.txt -w '%{http_code}' "$URL" -H "apikey: $KEY")
+            echo "attempt $i: HTTP $code $(cat body.txt)"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 30
+          done
+          echo "::error::Supabase did not answer – check https://supabase.com/dashboard/project/lmcrvavktmivjxuxbtgw"
+          exit 1
